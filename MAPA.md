@@ -31,6 +31,7 @@ scripts, que también es el orden de dependencias.
 | `Game.Confirmar` | módulo | `src/js/ui/confirmar.js:19` |
 | `Game.crearJugador` | función | `src/js/core/turnEngine.js:47` |
 | `Game.CREATURES` | dato | `src/js/data/creatures.js:13` |
+| `Game.CRONICA` | módulo | `src/js/data/cronica.js:19` |
 | `Game.DueloRed` | módulo | `src/js/core/dueloRed.js:27` |
 | `Game.DUNGEONS` | módulo | `src/js/data/dungeons.js:81` |
 | `Game.DUNGEONS_PENDIENTES` | dato | `src/js/data/dungeons.js:1106` |
@@ -148,6 +149,10 @@ Expone: `Game.HISTORIAS_SECRETAS`, `Game.HISTORIAS_PROXIMAS`, `Game.mascotasDesb
 ### `src/js/data/frases.js`  ·  364 líneas
 
 Expone: `Game.FRASES`, `Game.FRASE_ESTIRPE`, `Game.FRASE_ENTRADA`, `Game.FRASES_CARGA`
+
+### `src/js/data/cronica.js`  ·  202 líneas
+
+Expone: `Game.CRONICA`
 
 ## Núcleo
 
@@ -550,7 +555,7 @@ Una por archivo. Reciben `(contenedor, params)` y pintan.
 
 Expone: `Game.Screens`
 
-### `src/js/screens/raceSelect.js`  ·  481 líneas
+### `src/js/screens/raceSelect.js`  ·  668 líneas
 
 Expone: `Game.Screens`
 
