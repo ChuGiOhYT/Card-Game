@@ -15,6 +15,8 @@
 - **La historia del mundo, contada entera**: de los Eternos y la Gran Lluvia a
   la Alianza, el Bosque Sepultado y los Vástagos. Es un libro de nueve
   capítulos que se abre al terminar las tres historias secretas.
+- **Mapa de Aether’Num**: en «Lugares», toca cada lugar del mapa para leer
+  su historia.
 
 ### Mascotas
 - **Lis**, **Ceniza** y **Chispa** son el premio de su historia y, una vez
