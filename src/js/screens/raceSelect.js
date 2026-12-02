@@ -73,21 +73,20 @@ window.Game.Screens.seleccionRaza = {
 
         <div class="raza-rejilla">${tarjetas}</div>
 
-        <!-- La vitrina al LADO de la ficha: esta pantalla no se desplaza y la
-             ficha necesita su alto; encima de ella se lo comía. -->
+        <!-- Abajo, tres cajas de lo que se gana; la ficha de la estirpe es
+             una ventana aparte (Oscar), así aquí cabe todo sin desplazar. -->
         <div class="raza-bajo">
           ${this.bloqueGemas()}
-
-          <section class="raza-detalle" id="raza-detalle">
-            <p class="raza-detalle-vacio">
-              Selecciona una estirpe para ver su ficha.
-            </p>
-          </section>
+          ${this.cajaHistorias()}
+          ${this.cajaCronica()}
         </div>
 
         ${this.bloqueRecompensaFinal()}
 
         <footer class="pantalla-pie">
+          <button class="btn-secundario" id="btn-ficha" type="button" disabled>
+            Ficha de la estirpe
+          </button>
           <button class="btn-primario" id="btn-confirmar" disabled>
             Comenzar historia
           </button>
@@ -117,6 +116,8 @@ window.Game.Screens.seleccionRaza = {
     this.conectarRecompensa(contenedor.querySelector('#recompensa-final'));
     contenedor.querySelector('#btn-ver-cartas')?.addEventListener('click', () => this.abrirCartas(contenedor));
     contenedor.querySelector('#btn-historias')?.addEventListener('click', () => this.abrirHistorias(contenedor));
+    contenedor.querySelector('#btn-cronica')?.addEventListener('click', () => this.abrirCronica(contenedor));
+    contenedor.querySelector('#btn-ficha').addEventListener('click', () => this.abrirFicha(contenedor));
 
     this.conectarHistoriaFinal(contenedor, params);
 
@@ -178,8 +179,11 @@ window.Game.Screens.seleccionRaza = {
       })
       .join('');
 
+    // Sin ningún cristal todavía, la caja está cerrada: gris y con candado.
+    const cerrada = tengo === 0;
     return `
-      <section class="gemas">
+      <section class="gemas caja ${cerrada ? 'bloqueada' : ''}">
+        ${cerrada ? this.candado('Derriba al primer Eternal') : ''}
         <div class="gemas-cab">
           <strong>Cristales de los Eternals</strong>
           <span class="nota">${tengo} de ${todas.length}</span>
@@ -199,8 +203,7 @@ window.Game.Screens.seleccionRaza = {
                    ${S.historiaFinalVista() ? 'Leerla de nuevo' : 'Leer la historia secreta'}
                  </button>
                  ${S.historiaFinalVista()
-                   ? '<button class="btn-secundario" id="btn-ver-cartas" type="button">Ver cartas</button>' +
-                     '<button class="btn-secundario" id="btn-historias" type="button">Historias secretas</button>'
+                   ? '<button class="btn-secundario" id="btn-ver-cartas" type="button">Ver cartas</button>'
                    : ''}
                </div>`
             : `<p class="nota gemas-pie">
@@ -208,6 +211,73 @@ window.Game.Screens.seleccionRaza = {
                  una última historia.
                </p>`
         }
+      </section>`;
+  },
+
+  /** El candado de una caja cerrada, con lo que falta para abrirla. */
+  candado(texto) {
+    return `
+      <span class="caja-candado" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.3" r="1.4"/></svg>
+        <span>${texto}</span>
+      </span>`;
+  },
+
+  /**
+   * Las historias secretas de los mercenarios: se abren con la recompensa
+   * final (leer la historia de los cuatro cristales).
+   */
+  cajaHistorias() {
+    const G = window.Game;
+    const S = G.State;
+    const historias = Object.values(G.HISTORIAS_SECRETAS || {});
+    if (!historias.length) return '';
+    const abierta = S.desbloqueado();
+    const hechas = historias.filter((h) => S.calabozoCompleto(h.id)).length;
+    const caras = historias
+      .map((h) => G.CHARACTERS_BY_ID[h.protagonista])
+      .filter((c) => c && c.imagenFlotante)
+      .map((c) => `<img src="${c.imagenFlotante}" alt="${c.nombre}" title="${c.nombre}" draggable="false">`)
+      .join('');
+    return `
+      <section class="caja caja-historias ${abierta ? '' : 'bloqueada'}">
+        ${abierta ? '' : this.candado('Lee la historia de los cuatro cristales')}
+        <div class="gemas-cab">
+          <strong>Historias secretas</strong>
+          <span class="nota">${hechas} de ${historias.length}</span>
+        </div>
+        <div class="caja-caras">${caras}</div>
+        ${abierta
+          ? '<button class="gemas-releer" id="btn-historias" type="button">Abrir</button>'
+          : ''}
+      </section>`;
+  },
+
+  /**
+   * La Crónica de Aether’Num: la biblia del juego (data/cronica.js), que se
+   * abre al terminar las tres historias secretas.
+   */
+  cajaCronica() {
+    const G = window.Game;
+    const S = G.State;
+    const historias = Object.values(G.HISTORIAS_SECRETAS || {});
+    if (!historias.length) return '';
+    const hechas = historias.filter((h) => S.calabozoCompleto(h.id)).length;
+    const abierta = S.desbloqueado() && hechas >= historias.length;
+    return `
+      <section class="caja caja-cronica ${abierta ? '' : 'bloqueada'}">
+        ${abierta ? '' : this.candado('Termina las tres historias secretas')}
+        <div class="gemas-cab">
+          <strong>Crónica de Aether’Num</strong>
+          <span class="nota">${hechas} de ${historias.length}</span>
+        </div>
+        <div class="caja-libro" aria-hidden="true">
+          <svg viewBox="0 0 64 48"><path d="M32 10C24 4 12 4 4 7v35c8-3 20-3 28 3 8-6 20-6 28-3V7c-8-3-20-3-28 3z"/><path d="M32 10v35"/><path d="M10 15c6-1.5 12-1 17 1.5M10 22c6-1.5 12-1 17 1.5M10 29c6-1.5 12-1 17 1.5M37 16.5c5-2.5 11-3 17-1.5M37 23.5c5-2.5 11-3 17-1.5M37 30.5c5-2.5 11-3 17-1.5"/></svg>
+        </div>
+        <p class="nota caja-pie">La historia del mundo, de los Eternos a la Alianza.</p>
+        ${abierta && G.CRONICA
+          ? '<button class="gemas-releer" id="btn-cronica" type="button">Leer</button>'
+          : ''}
       </section>`;
   },
 
@@ -233,17 +303,19 @@ window.Game.Screens.seleccionRaza = {
       .map(({ raza, gema }) => {
         const r = window.Game.RACES[raza];
         return `<span class="gema-sigil" title="${gema.nombre}"
-                      style="--raza-primario:${r.colorPrimario}">${window.Game.gemaImg(gema, 26)}</span>`;
+                      style="--raza-primario:${r.colorPrimario}">${window.Game.gemaImg(gema, 40)}</span>`;
       })
       .join('');
 
     return `
-      <section class="gemas es-completa">
+      <section class="gemas caja es-completa">
+        <div class="gemas-cab">
+          <strong>Cristales de los Eternals</strong>
+          <span class="nota">${todas.length} de ${todas.length}</span>
+        </div>
         <span class="gemas-sigilos">${sigilos}</span>
-        <strong>Cristales ${todas.length} de ${todas.length}</strong>
-        <span class="nota">· ${window.Game.HISTORIA_FINAL.titulo}</span>
+        <span class="caja-pie nota">${window.Game.HISTORIA_FINAL.titulo}</span>
         <span class="gemas-botones">
-          <button class="gemas-releer" id="btn-historias" type="button">Historias secretas</button>
           <button class="gemas-releer" id="btn-ver-cartas" type="button">Ver cartas</button>
           <button class="gemas-releer" id="btn-historia-final" type="button">Leerla de nuevo</button>
         </span>
@@ -430,6 +502,82 @@ window.Game.Screens.seleccionRaza = {
       btn.textContent = `🔒 Termina primero ${req.calabozo || req.nombre}`;
     }
 
+    // La ficha ya no ocupa la pantalla: se abre en su ventana (Oscar).
+    this.mirada = razaId;
+    const bf = contenedor.querySelector('#btn-ficha');
+    bf.disabled = false;
+    bf.textContent = `Ficha de ${r.nombre}`;
+  },
+
+  /**
+   * La Crónica, como un libro: el índice a la izquierda y la página a la
+   * derecha. Se pasa de capítulo con el índice, con «Anterior/Siguiente» o con
+   * las flechas; se cierra con ✕, Esc o tocando fuera.
+   */
+  abrirCronica(contenedor) {
+    const C = window.Game.CRONICA;
+    if (!C || contenedor.querySelector('#cronica')) return;
+    const caps = C.capitulos;
+    const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const indice = caps
+      .map((c, i) => `<li><button type="button" data-cap="${i}"><span>${esc(c.sub)}</span>${esc(c.titulo)}</button></li>`)
+      .join('');
+    const raiz = contenedor.querySelector('.pantalla') || contenedor;
+    raiz.insertAdjacentHTML('beforeend', `
+      <div class="rf-velo cronica-velo" id="cronica" role="dialog" aria-modal="true" aria-labelledby="cronica-titulo">
+        <div class="cronica-libro">
+          <button class="ficha-cerrar" type="button" aria-label="Cerrar">✕</button>
+          <nav class="cronica-indice">
+            <h2 id="cronica-titulo">${esc(C.titulo)}</h2>
+            <ol>${indice}</ol>
+          </nav>
+          <article class="cronica-pagina">
+            <div class="cronica-texto"></div>
+            <footer class="cronica-pie">
+              <button class="gemas-releer" type="button" data-paso="-1">‹ Anterior</button>
+              <span class="nota cronica-num"></span>
+              <button class="gemas-releer" type="button" data-paso="1">Siguiente ›</button>
+            </footer>
+          </article>
+        </div>
+      </div>`);
+    const ventana = contenedor.querySelector('#cronica');
+    const texto = ventana.querySelector('.cronica-texto');
+    let actual = 0;
+    const ir = (i) => {
+      actual = Math.max(0, Math.min(caps.length - 1, i));
+      const c = caps[actual];
+      texto.innerHTML = `<span class="cronica-sub">${esc(c.sub)}</span><h3>${esc(c.titulo)}</h3>` +
+        c.parrafos.map((p) => p.startsWith('## ') ? `<h4>${esc(p.slice(3))}</h4>` : `<p>${esc(p)}</p>`).join('');
+      texto.scrollTop = 0;
+      ventana.querySelectorAll('[data-cap]').forEach((b) => b.classList.toggle('activo', +b.dataset.cap === actual));
+      ventana.querySelector('[data-paso="-1"]').disabled = actual === 0;
+      ventana.querySelector('[data-paso="1"]').disabled = actual === caps.length - 1;
+      ventana.querySelector('.cronica-num').textContent = `${actual + 1} de ${caps.length}`;
+    };
+    const cerrar = () => {
+      ventana.classList.add('cerrando');
+      setTimeout(() => ventana.remove(), 260);
+      document.removeEventListener('keydown', alTeclear, true);
+    };
+    const alTeclear = (e) => {
+      if (e.key === 'Escape') cerrar();
+      else if (e.key === 'ArrowRight') ir(actual + 1);
+      else if (e.key === 'ArrowLeft') ir(actual - 1);
+    };
+    document.addEventListener('keydown', alTeclear, true);
+    ventana.querySelectorAll('[data-cap]').forEach((b) => b.addEventListener('click', () => ir(+b.dataset.cap)));
+    ventana.querySelectorAll('[data-paso]').forEach((b) => b.addEventListener('click', () => ir(actual + +b.dataset.paso)));
+    ventana.querySelector('.ficha-cerrar').addEventListener('click', cerrar);
+    ventana.addEventListener('click', (e) => { if (e.target === ventana) cerrar(); });
+    ir(0);
+  },
+
+  /** La ficha de la estirpe que se está mirando, en una ventana. */
+  abrirFicha(contenedor) {
+    const razaId = this.mirada;
+    if (!razaId || contenedor.querySelector('#raza-ficha')) return;
+    const r = window.Game.RACES[razaId];
     // La sangre es igual para todos; lo que distingue a una raza es su
     // plantilla propia (los mercenarios los comparten todas, así que no
     // cuentan para describirla).
@@ -450,10 +598,12 @@ window.Game.Screens.seleccionRaza = {
       })
       .join('');
 
-    const detalle = contenedor.querySelector('#raza-detalle');
-    detalle.style.setProperty('--raza-primario', r.colorPrimario);
-    detalle.style.setProperty('--raza-secundario', r.colorSecundario);
-    detalle.innerHTML = `
+    const raiz = contenedor.querySelector('.pantalla') || contenedor;
+    raiz.insertAdjacentHTML('beforeend', `
+      <div class="rf-velo ficha-velo" id="raza-ficha" role="dialog" aria-modal="true" aria-label="Ficha de ${r.nombre}">
+        <div class="rf-caja ficha-caja" style="--raza-primario:${r.colorPrimario};--raza-secundario:${r.colorSecundario}">
+          <button class="ficha-cerrar" type="button" aria-label="Cerrar">✕</button>
+          <section class="raza-detalle">
       <div class="detalle-columna">
         <h3 class="detalle-nombre">${window.Game.emblema(r)} ${r.nombre}</h3>
         <p class="detalle-desc">${r.descripcion}</p>
@@ -475,6 +625,18 @@ window.Game.Screens.seleccionRaza = {
           <li><span>Defensa medio</span><strong>${media('defensa')}</strong></li>
         </ul>
       </div>
-    `;
+          </section>
+        </div>
+      </div>`);
+    const ventana = contenedor.querySelector('#raza-ficha');
+    const cerrar = () => {
+      ventana.classList.add('cerrando');
+      setTimeout(() => ventana.remove(), 260);
+      document.removeEventListener('keydown', alTeclear, true);
+    };
+    const alTeclear = (e) => { if (e.key === 'Escape') cerrar(); };
+    document.addEventListener('keydown', alTeclear, true);
+    ventana.querySelector('.ficha-cerrar').addEventListener('click', cerrar);
+    ventana.addEventListener('click', (e) => { if (e.target === ventana) cerrar(); });
   }
 };

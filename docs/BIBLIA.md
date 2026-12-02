@@ -228,6 +228,11 @@ vacío · Eterno / Eternal (no «eterno» en minúscula para el nombre).
 - Los gemelos y el séptimo desterrado no se nombran; se mantienen los seis.
 - Zhin está detrás de las ratas, en secreto.
 
+## Decisiones de Oscar (2 dic 2026)
+
+- La Crónica del juego (`src/js/data/cronica.js`) cuenta también el libro.
+- El secreto de Zhin se mantiene oculto, y Yun también tiene uno que no se cuenta.
+
 ## Pendiente
 
 - Reanimados = muertos con memoria (§3) y Persecutores = Segadores (§3):

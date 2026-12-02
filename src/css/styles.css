@@ -6497,13 +6497,14 @@ button:disabled {
   filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.9));
 }
 
-/* --- Abajo: vitrina de cristales al lado de la ficha --- */
+/* --- Abajo: tres cajas (cristales, historias secretas, crónica) --- */
 
 .raza-bajo {
   flex: 1;
   min-height: 0;
+  max-height: 260px;
   display: grid;
-  grid-template-columns: clamp(190px, 22vw, 250px) minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(12px, 1.6vw, 18px);
   margin-top: 14px;
 }
@@ -8172,3 +8173,250 @@ html.movil .rf-sub { margin-bottom: 10px; }
 }
 
 .hs-jugar { padding: 8px 22px; }
+
+
+/* ---------------- Selección de estirpe: las tres cajas -------------------
+   La ficha de la estirpe pasó a una ventana (Oscar) y abajo quedan tres cajas
+   de lo que se gana. Cerrada, una caja va en blanco y negro con su candado y
+   lo que falta para abrirla. */
+.raza-bajo .caja {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid rgba(216, 185, 104, 0.3);
+  border-radius: var(--radio);
+  background: rgba(7, 8, 14, 0.75);
+  overflow: hidden;
+}
+.raza-bajo .caja .gemas-cab { align-self: stretch; }
+.raza-bajo .gemas.es-completa { flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; }
+.raza-bajo .gemas.es-completa .gemas-sigilos { flex: 1; display: flex; align-items: center; gap: 14px; }
+.raza-bajo .gemas.es-completa .caja-pie { margin: 0; color: var(--oro-claro); }
+.raza-bajo .gemas.es-completa .gemas-botones { justify-content: center; }
+/* La caja es ancha: los cuatro huecos en una fila. */
+.raza-bajo .caja .gemas-fila { flex: 1; align-self: stretch; align-items: center; grid-template-columns: repeat(4, 1fr); }
+
+.caja.bloqueada {
+  filter: grayscale(1);
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(10, 10, 12, 0.82);
+}
+.caja.bloqueada > :not(.caja-candado) { opacity: 0.16; }
+.caja-candado {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 14px;
+  text-align: center;
+  pointer-events: none;
+}
+.caja-candado svg {
+  width: 58px;
+  height: 58px;
+  padding: 10px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+  fill: none;
+  stroke: #e9e9e9;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  filter: drop-shadow(0 3px 8px #000);
+}
+.caja-candado circle { fill: #e9e9e9; stroke: none; }
+.caja-candado span {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: #d6d6d6;
+  text-shadow: 0 1px 4px #000;
+}
+
+.caja-caras {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+.caja-caras img {
+  height: 100%;
+  max-height: 140px;
+  margin: 0 -14px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.8));
+}
+
+.caja-libro {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+.caja-libro svg {
+  width: 96px;
+  max-height: 100%;
+  fill: none;
+  stroke: #ecd18a;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 10px rgba(216, 185, 104, 0.45));
+}
+.caja-pie { margin: 0; text-align: center; font-size: 12px; }
+
+/* La ficha de la estirpe, en su ventana. */
+.ficha-caja {
+  width: min(860px, 100%);
+  padding: 30px 28px 24px;
+  text-align: left;
+  border-color: color-mix(in srgb, var(--raza-primario) 60%, transparent);
+}
+.ficha-caja .raza-detalle {
+  margin: 0;
+  border-left: 2px solid var(--raza-primario);
+  background: rgba(7, 8, 14, 0.6);
+  overflow: visible;
+}
+.ficha-caja .detalle-nombre { font-family: var(--fuente-titulo); font-size: 26px; }
+.ficha-caja .detalle-desc { font-size: 14.5px; line-height: 1.55; }
+.ficha-cerrar {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--texto-suave);
+  font-size: 15px;
+  cursor: pointer;
+}
+.ficha-cerrar:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+html.movil .ficha-caja .raza-detalle { grid-template-columns: 1fr; gap: 14px; }
+
+/* La Crónica de Aether’Num: un libro abierto. Índice a la izquierda, página a
+   la derecha; la página se desplaza por dentro, el libro no. */
+.cronica-libro {
+  position: relative;
+  width: min(1080px, 100%);
+  height: min(640px, 92vh);
+  display: grid;
+  grid-template-columns: minmax(200px, 30%) 1fr;
+  border: 1px solid rgba(216, 185, 104, 0.55);
+  border-radius: 14px;
+  background:
+    linear-gradient(90deg, transparent calc(30% - 18px), rgba(0, 0, 0, 0.45) 30%, transparent calc(30% + 18px)),
+    radial-gradient(ellipse 70% 50% at 65% 0%, rgba(216, 185, 104, 0.08), transparent 70%),
+    #120f17;
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.4), 0 30px 60px -20px #000;
+  overflow: hidden;
+  animation: rf-caja 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.cronica-indice {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 26px 18px 18px 22px;
+  border-right: 1px solid rgba(216, 185, 104, 0.25);
+}
+.cronica-indice h2 {
+  margin: 0 0 16px;
+  font-family: var(--fuente-titulo);
+  font-size: 22px;
+  line-height: 1.2;
+  color: #ecd18a;
+}
+.cronica-indice ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.cronica-indice button {
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-left: 2px solid transparent;
+  border-radius: 4px;
+  background: none;
+  text-align: left;
+  font-family: var(--fuente-titulo);
+  font-size: 14.5px;
+  color: var(--texto-suave);
+  cursor: pointer;
+}
+.cronica-indice button span {
+  display: block;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto-tenue);
+}
+.cronica-indice button:hover { background: rgba(216, 185, 104, 0.07); color: #fff; }
+.cronica-indice button.activo {
+  border-left-color: #ecd18a;
+  background: rgba(216, 185, 104, 0.1);
+  color: #f3dda0;
+}
+.cronica-pagina {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.cronica-texto {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 30px 46px 12px 40px;
+}
+.cronica-sub {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--texto-tenue);
+}
+.cronica-texto h3 {
+  margin: 4px 0 16px;
+  font-family: var(--fuente-titulo);
+  font-size: 30px;
+  font-weight: 600;
+  color: #ecd18a;
+}
+.cronica-texto h4 {
+  margin: 20px 0 6px;
+  font-family: var(--fuente-titulo);
+  font-size: 17px;
+  color: #f3dda0;
+}
+.cronica-texto p {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #e4ddcf;
+}
+.cronica-texto h3 + p::first-letter {
+  float: left;
+  margin: 4px 8px 0 0;
+  font-family: var(--fuente-titulo);
+  font-size: 46px;
+  line-height: 0.85;
+  color: #ecd18a;
+}
+.cronica-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 40px 16px;
+  border-top: 1px solid rgba(216, 185, 104, 0.18);
+}
+.cronica-pie .nota { margin: 0; }
+.cronica-pie button:disabled { opacity: 0.3; cursor: default; }
+.cronica-libro .ficha-cerrar { z-index: 2; }
+html.movil .cronica-libro { grid-template-columns: 1fr; grid-template-rows: auto 1fr; height: 94vh; }
+html.movil .cronica-indice { max-height: 30vh; border-right: 0; border-bottom: 1px solid rgba(216, 185, 104, 0.25); }
+html.movil .cronica-texto { padding: 18px 20px 10px; }
+@media (prefers-reduced-motion: reduce) { .cronica-libro { animation: none; } }

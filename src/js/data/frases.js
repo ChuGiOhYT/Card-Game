@@ -291,7 +291,7 @@ window.Game.FRASE_ENTRADA = {
 window.Game.FRASES_CARGA = {
   // La Gran Lluvia (libro, Ep. I; borrador de Claude).
   lluvia: [
-    'Los Tres derramaron parte de su esencia sobre Aeter’num, y cayó como lluvia.',
+    'Los Tres derramaron parte de su esencia sobre Aether’Num, y cayó como lluvia.',
     'Sangre y plata del cielo: cada pueblo bebió la del Eterno al que ya se parecía.',
     'La lluvia del Orden enseñó a los desterrados a revelar y a ocultar.',
     'La de la Muerte dio a los lunaria el don del descanso.',

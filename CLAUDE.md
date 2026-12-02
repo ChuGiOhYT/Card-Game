@@ -1158,7 +1158,7 @@ coste 0, 2/2, en `characters-source.json` → `npm run datos`.
   y Lyla recorren el Bosque de lado, Tilos camina sobre el mapa de las Forjas.
   Camina el PROTAGONISTA (`protagonistaPrimero` en storyMode; el equipo de
   Tilos empieza con Chispa) y la mascota va a su lado aunque no hable.
-- Se entra por «Historias secretas» en la vitrina de cristales
+- Se entra por la caja «Historias secretas» de la selección de estirpe
   (`raceSelect.abrirHistorias`).
 - **Mazos fijados por Oscar**: los tres empiezan con Finta y Comodín más la
   acción propia de cada uno (Yrving Captura, Lyla Ruego al eterno, Tilos
@@ -2145,7 +2145,21 @@ partida, igual que antes). La lupa arranca con la primera criatura. Se fue el
 botón «Avanzar →» del lateral: lo hace el «Entrar» de la etapa que toca, que
 es la elegida al abrir.
 
-**Estirpes: cartas altas y vitrina de gemas** (`Screens.seleccionRaza`).
+**Estirpes: tres cajas abajo y la ficha en ventana** (Oscar, dic 2026). La ficha
+de la estirpe (descripción, curva, medias) ya no ocupa la pantalla: se abre con
+«Ficha de X» en el pie (`abrirFicha`, ventana `.rf-velo`, Esc/fuera/✕). Abajo,
+`.raza-bajo` son tres cajas iguales: cristales (`bloqueGemas`, cerrada sin
+ninguno), historias secretas (`cajaHistorias`, se abre con
+`State.desbloqueado()`) y la Crónica de Aether’Num (`cajaCronica`, se abre al
+completar las tres historias). «Leer» abre `abrirCronica`: un libro con índice
+y página, texto en `data/cronica.js` (9 capítulos, de la biblia y el libro
+Ep. 0-IV; «## » marca subtítulo). Oscar: cuenta el libro, pero los secretos de
+Zhin y Yun NO se revelan; las [PROPUESTAS] de la biblia no se afirman. Cerrada, una
+caja va `grayscale(1)` con `candado(texto)` encima. Medido sin desbordes a
+1194×728 y 1024×700 en los cuatro estados.
+
+**Estirpes: cartas altas y vitrina de gemas** (`Screens.seleccionRaza`). *(La
+ficha al lado de la vitrina quedó reemplazada por lo de arriba.)*
 Cada estirpe es una carta con su tapete de fondo y el busto del líder (el
 primero con retrato de `personajesIniciales`); la elegida se levanta y brilla
 con su color; las cerradas, con el líder en SILUETA (`brightness(0)`) y
