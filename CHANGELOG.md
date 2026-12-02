@@ -4,12 +4,17 @@
 
 ### Historias secretas
 - **Tres historias nuevas** que se abren al terminar la campaña, desde
-  «Historias secretas» en la vitrina de cristales: **Yrving y Ceniza** («El que
+  la caja «Historias secretas» al elegir estirpe: **Yrving y Ceniza** («El que
   volvió»), **Lyla y Lis** («La que vino a aprender») y **Tilos y Chispa** («El
   niño de Forjaris»). Son calabozos cortos de tres etapas, con su travesía y
   su final, y las tres se cruzan entre sí.
 - Las **cartas desbloqueadas se pueden volver a ver** cuando quieras desde
   «Ver cartas».
+
+### Crónica de Aether’Num
+- **La historia del mundo, contada entera**: de los Eternos y la Gran Lluvia a
+  la Alianza, el Bosque Sepultado y los Vástagos. Es un libro de nueve
+  capítulos que se abre al terminar las tres historias secretas.
 
 ### Mascotas
 - **Lis**, **Ceniza** y **Chispa** son el premio de su historia y, una vez
@@ -31,6 +36,10 @@
   sus propias frases.
 - Nuevas voces para Errante, Yrving, Zhin, Kaw, Luh y Zabar.
 - En el teléfono, la mesa se adapta a la columna de sangre nueva.
+- **Elegir estirpe, más ordenado**: la ficha de cada estirpe se abre en su
+  propia ventana, y abajo quedan tres cajas: cristales, historias secretas y
+  la Crónica. Las que aún no se abren van en blanco y negro, con candado y lo
+  que falta para abrirlas.
 - En el menú, «Juega online» pasa a ser **«Visitar web»**.
 
 ## 0.3.0 — 21 de noviembre de 2026
