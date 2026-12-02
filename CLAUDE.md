@@ -2153,7 +2153,9 @@ ninguno), historias secretas (`cajaHistorias`, se abre con
 `State.desbloqueado()`) y la Crónica de Aether’Num (`cajaCronica`, se abre al
 completar las tres historias). «Leer» abre `abrirCronica`: un libro con índice
 y página, texto en `data/cronica.js` (9 capítulos, de la biblia y el libro
-Ep. 0-IV; «## » marca subtítulo). Oscar: cuenta el libro, pero los secretos de
+Ep. 0-IV; «## » marca subtítulo). «Lugares» lleva el mapa de Oscar
+(`assets/cronica/mapa.webp`, Gemini sin letras): `mapa` + `puntos` con x/y en %
+y los nombres los pinta el juego; tocar uno muestra el párrafo de su «## ». Oscar: cuenta el libro, pero los secretos de
 Zhin y Yun NO se revelan; las [PROPUESTAS] de la biblia no se afirman. Cerrada, una
 caja va `grayscale(1)` con `candado(texto)` encima. Medido sin desbordes a
 1194×728 y 1024×700 en los cuatro estados.

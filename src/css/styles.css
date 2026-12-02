@@ -8420,3 +8420,64 @@ html.movil .cronica-libro { grid-template-columns: 1fr; grid-template-rows: auto
 html.movil .cronica-indice { max-height: 30vh; border-right: 0; border-bottom: 1px solid rgba(216, 185, 104, 0.25); }
 html.movil .cronica-texto { padding: 18px 20px 10px; }
 @media (prefers-reduced-motion: reduce) { .cronica-libro { animation: none; } }
+
+/* El mapa de Aether’Num en «Lugares»: puntos dorados con su nombre sobre la
+   imagen; la leyenda de abajo cuenta el lugar tocado. */
+.cronica-mapa { margin: 0 0 6px; }
+.cronica-mapa-lienzo {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(216, 185, 104, 0.45), 0 12px 26px -12px #000;
+}
+.cronica-mapa-lienzo img { display: block; width: 100%; height: auto; }
+.mapa-punto {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  padding: 0;
+  border: 2px solid #fff6dc;
+  border-radius: 50%;
+  background: #c9a959;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.55), 0 0 12px 2px rgba(236, 209, 138, 0.8);
+  cursor: pointer;
+}
+.mapa-punto span {
+  position: absolute;
+  left: 50%;
+  top: 15px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(8, 7, 12, 0.72);
+  font-family: var(--fuente-titulo);
+  font-size: 11.5px;
+  color: #f3dda0;
+  text-shadow: 0 1px 2px #000;
+  pointer-events: none;
+}
+.mapa-punto:hover, .mapa-punto.activo {
+  background: #fff6dc;
+  transform: scale(1.25);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.55), 0 0 18px 5px rgba(236, 209, 138, 0.95);
+}
+.mapa-punto.activo span { background: rgba(60, 40, 8, 0.85); color: #fff; }
+.mapa-leyenda {
+  min-height: 64px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-left: 2px solid #ecd18a;
+  border-radius: 4px;
+  background: rgba(216, 185, 104, 0.06);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #e4ddcf;
+}
+.mapa-leyenda strong {
+  display: block;
+  font-family: var(--fuente-titulo);
+  font-size: 17px;
+  color: #f3dda0;
+}

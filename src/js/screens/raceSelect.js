@@ -547,8 +547,33 @@ window.Game.Screens.seleccionRaza = {
     const ir = (i) => {
       actual = Math.max(0, Math.min(caps.length - 1, i));
       const c = caps[actual];
-      texto.innerHTML = `<span class="cronica-sub">${esc(c.sub)}</span><h3>${esc(c.titulo)}</h3>` +
-        c.parrafos.map((p) => p.startsWith('## ') ? `<h4>${esc(p.slice(3))}</h4>` : `<p>${esc(p)}</p>`).join('');
+      // El capítulo con mapa: los puntos encima de la imagen y, debajo, el
+      // texto del lugar tocado (el párrafo que sigue a su «## nombre»).
+      const textoDe = (nombre) => c.parrafos[c.parrafos.indexOf('## ' + nombre) + 1] || '';
+      const mapa = c.mapa
+        ? `<figure class="cronica-mapa">
+             <div class="cronica-mapa-lienzo">
+               <img src="${c.mapa}" alt="Mapa de Aether’Num" draggable="false">
+               ${c.puntos.map((pt, k) => `<button type="button" class="mapa-punto" data-punto="${k}"
+                   style="left:${pt.x}%;top:${pt.y}%"><span>${esc(pt.nombre)}</span></button>`).join('')}
+             </div>
+             <figcaption class="mapa-leyenda"></figcaption>
+           </figure>`
+        : '';
+      texto.innerHTML = `<span class="cronica-sub">${esc(c.sub)}</span><h3>${esc(c.titulo)}</h3>` + mapa +
+        (c.mapa ? '' : c.parrafos.map((p) => p.startsWith('## ') ? `<h4>${esc(p.slice(3))}</h4>` : `<p>${esc(p)}</p>`).join(''));
+      if (c.mapa) {
+        const leyenda = texto.querySelector('.mapa-leyenda');
+        const elegir = (k) => {
+          texto.querySelectorAll('.mapa-punto').forEach((b) => b.classList.toggle('activo', +b.dataset.punto === k));
+          const pt = c.puntos[k];
+          leyenda.innerHTML = pt
+            ? `<strong>${esc(pt.nombre)}</strong><span>${esc(textoDe(pt.nombre))}</span>`
+            : `<span>${esc(c.parrafos[0])}</span>`;
+        };
+        texto.querySelectorAll('.mapa-punto').forEach((b) => b.addEventListener('click', () => elegir(+b.dataset.punto)));
+        elegir(-1);
+      }
       texto.scrollTop = 0;
       ventana.querySelectorAll('[data-cap]').forEach((b) => b.classList.toggle('activo', +b.dataset.cap === actual));
       ventana.querySelector('[data-paso="-1"]').disabled = actual === 0;

@@ -139,21 +139,44 @@ window.Game.CRONICA = {
       id: 'lugares',
       titulo: 'Lugares',
       sub: 'El mapa',
+      // El mapa de Oscar (Gemini, sin letras): los nombres los pone el juego.
+      // x / y en % de la imagen; el texto de cada punto es el párrafo que
+      // sigue a su «## nombre» de abajo.
+      mapa: 'assets/cronica/mapa.webp',
+      puntos: [
+        { nombre: 'Bosque Sepultado', x: 49, y: 15 },
+        { nombre: 'Thurbalam', x: 79, y: 21 },
+        { nombre: 'Ilvenhal', x: 63.5, y: 30 },
+        { nombre: 'El Oasis', x: 22.5, y: 46 },
+        { nombre: 'Bosque Nocturno', x: 45, y: 50 },
+        { nombre: 'Valle de la Alianza', x: 75, y: 47 },
+        { nombre: 'Las Forjas', x: 24, y: 71 },
+        { nombre: 'Forjaris', x: 43, y: 77 },
+        { nombre: 'Solaria', x: 84, y: 60 },
+        { nombre: 'Las Catacumbas', x: 70, y: 74 }
+      ],
       parrafos: [
+        'Toca un lugar del mapa para leer sobre él.',
         '## Bosque Nocturno',
-        'Antiguo hogar de sabios, hoy escondrijo de bestias, bandidos y conspiradores. Lo guardaba Iskar.',
+        'Antiguo hogar de sabios, hoy escondrijo de bestias, bandidos y conspiradores. Lo guardaba Iskar, el Eternal del Orden. Por él huyeron los desterrados hasta el río.',
+        '## Valle de la Alianza',
+        'Al otro lado del río, donde los Lunaria luchaban contra la marea de muertos. Allí Erem y Seluah se dieron la mano y nació la primera Alianza de Aether’Num.',
         '## El Oasis',
-        'El único lugar donde aún crece algo; desde hace milenios da descanso a los afligidos. Lo guardaba Brahma.',
+        'El único lugar donde aún crece algo en medio del desierto de los Hijos del Caos; desde hace milenios da descanso a los afligidos. Lo guardaba Brahma.',
         '## Las Forjas',
-        'Dominio del Rey Caído, el hombre que se condenó a la soledad. Allí se fabrican los Persecutores y allí ardía A’tar, encadenado.',
+        'Dominio del Rey Caído, el hombre que se condenó a la soledad. Allí se fabrican los Persecutores entre llamas verdes, y allí ardía A’tar, encadenado.',
+        '## Forjaris',
+        'Reino de artesanos e ingenieros, hoy en ruinas. Allí nacieron los primeros Segadores, y allí Tilos construye lo contrario.',
         '## Las Catacumbas',
         'Bajo la metrópolis caída, donde los muertos se alzaron con la lluvia. Dominio de Tarh Akh.',
         '## Bosque Sepultado',
-        'Un valle escondido un paso por debajo del mundo, de raíces blancas y luz verde y dorada. Ni los Segadores se atreven a cruzar su linde. Hogar de Ül Dar.',
-        '## Forjaris',
-        'Reino de artesanos e ingenieros, hoy en ruinas. Allí nacieron los primeros Segadores, y allí Tilos construye lo contrario.',
-        '## Ilvenhal, Thurbalam y Solaria',
-        'Los archivos donde estudió Annia; la tierra de los Lunaria; la orden a la que sirvió Thila en vida.'
+        'Un valle escondido entre los montes, un paso por debajo del mundo, de raíces blancas y luz verde y dorada. Ni los Segadores se atreven a cruzar su linde. Hogar de Ül Dar.',
+        '## Thurbalam',
+        'Los bosques altos de los Lunaria, donde la luna se ve más grande y más cerca que en ningún otro lugar.',
+        '## Ilvenhal',
+        'Los archivos donde estudió Annia, y donde leyó por primera vez sobre los Lunaria.',
+        '## Solaria',
+        'La orden a la que sirvió Thila en vida; su templo del sol se hunde en la niebla, junto a la metrópolis.'
       ]
     },
     {
